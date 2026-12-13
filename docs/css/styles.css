@@ -1,4 +1,97 @@
 /* =========================================================
+   VINYL WIDGET
+   ========================================================= */
+.vinyl-widget {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.45rem 0.9rem 0.45rem 0.45rem;
+  background: rgba(20, 20, 24, 0.85);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  color: #f4f4f6;
+  font-family: system-ui, sans-serif;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+.vinyl-disc {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at center, #e63946 0 11px, #111 12px 13px, transparent 14px),
+    repeating-radial-gradient(circle at center, #1b1b1f 0 2px, #2c2c34 3px 4px);
+  animation: spin 4s linear infinite;
+  animation-play-state: paused;
+  transition: transform 0.2s ease;
+}
+
+.vinyl-disc:hover {
+  filter: brightness(1.1);
+}
+
+.vinyl-disc.playing {
+  animation-play-state: running;
+}
+
+.vinyl-label {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.vinyl-hole {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #141418;
+}
+
+.vinyl-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.vinyl-status {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #a1a1aa;
+}
+
+.vinyl-title {
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Respect users who disable motion animations */
+@media (prefers-reduced-motion: reduce) {
+  .vinyl-disc {
+    animation: none;
+  }
+}
+
+
+/* =========================================================
    COLOR PALETTE
    ========================================================= */
 
