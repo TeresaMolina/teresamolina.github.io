@@ -2079,20 +2079,25 @@ body.home-page {
 }
 
 /* =========================================
-   EDTECH YOUTUBE SHOWCASE
+   EDTECH YOUTUBE SHOWCASE (BLACK & GOLD)
    ========================================= */
 .youtube-showcase {
-  /* Easily swap these variables to match your portfolio's theme */
-  --yt-bg: #f8fafc;
-  --yt-text-main: #0f172a;
-  --yt-text-muted: #475569;
-  --yt-accent: #2563eb;         /* EdTech Cobalt Blue */
-  --yt-accent-hover: #1d4ed8;
-  --yt-bezel: #1e293b;          /* Laptop frame color */
-  --yt-chassis: #cbd5e1;        /* Laptop aluminum base */
-  --yt-chassis-dark: #94a3b8;
+  /* Black & Gold Palette Variables */
+  --yt-bg: #09090b;               /* Deep Obsidian Black */
+  --yt-text-main: #fafafa;        /* Crisp Off-White */
+  --yt-text-muted: #a1a1aa;       /* Soft Warm Gray */
+  --yt-gold: #d4af37;             /* Classic Metallic Gold */
+  --yt-gold-light: #f3e5ab;       /* Champagne Gold Highlight */
+  --yt-gold-hover: #eab308;       /* Rich Amber Gold */
+  --yt-bezel: #18181b;            /* Dark Charcoal Screen Bezel */
+  --yt-chassis: #27272a;          /* Space Gray Laptop Base */
+  --yt-chassis-dark: #121214;
 
-  padding: 5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5.5rem 1.5rem;
   background-color: var(--yt-bg);
   color: var(--yt-text-main);
   text-align: center;
@@ -2100,56 +2105,69 @@ body.home-page {
 }
 
 .youtube-showcase__inner {
-  max-width: 900px;
+  width: 100%;
+  max-width: 880px;
   margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 /* Header & Typography */
 .youtube-showcase__eyebrow {
   font-size: 0.85rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--yt-accent);
-  margin: 0 0 0.5rem;
+  color: var(--yt-gold);
+  margin: 0 0 0.65rem;
 }
 
 .youtube-showcase h2 {
-  font-size: clamp(1.85rem, 4vw, 2.5rem);
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
   font-weight: 800;
   line-height: 1.2;
   margin: 0 0 1rem;
   letter-spacing: -0.02em;
+  color: var(--yt-text-main);
 }
 
 .youtube-showcase__description {
-  max-width: 600px;
+  max-width: 580px;
   margin: 0 auto 3rem;
   font-size: 1.05rem;
-  line-height: 1.6;
+  line-height: 1.65;
   color: var(--yt-text-muted);
 }
 
 /* =========================================
-   CSS LAPTOP MOCKUP
+   CENTERED DARK-MODE LAPTOP MOCKUP
    ========================================= */
 .youtube-showcase__laptop {
-  max-width: 760px;
-  margin: 0 auto 2.75rem;
+  width: 100%;
+  max-width: 740px;
+  margin: 0 auto 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-/* Screen Bezel */
+/* Screen Bezel with Subtle Gold Rim & Ambient Glow */
 .youtube-showcase__screen {
   position: relative;
+  width: 100%;
+  box-sizing: border-box;
   background-color: var(--yt-bezel);
-  padding: 16px 16px 20px; /* Top/sides bezel + slightly thicker bottom chin */
+  padding: 16px 16px 20px;
   border-radius: 18px 18px 0 0;
-  box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.25);
-  border: 2px solid #334155;
+  border: 1px solid rgba(212, 175, 55, 0.35);
   border-bottom: none;
+  box-shadow: 
+    0 25px 50px -12px rgba(0, 0, 0, 0.9),
+    0 0 35px rgba(212, 175, 55, 0.12);
 }
 
-/* Subtle webcam dot on top bezel */
+/* Subtle Webcam Dot */
 .youtube-showcase__screen::before {
   content: "";
   position: absolute;
@@ -2159,7 +2177,7 @@ body.home-page {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background-color: #475569;
+  background-color: #3f3f46;
 }
 
 /* Responsive 16:9 Video Wrapper */
@@ -2169,81 +2187,9 @@ body.home-page {
   aspect-ratio: 16 / 9;
   border: none;
   border-radius: 6px;
-  background-color: #000;
+  background-color: #000000;
 }
 
-/* Laptop Aluminum Base */
+/* Centered Space-Gray Laptop Base */
 .youtube-showcase__base {
-  position: relative;
-  height: 18px;
-  width: 108%; /* Extends slightly wider than the screen */
-  margin-left: -4%;
-  background: linear-gradient(to bottom, #e2e8f0 0%, var(--yt-chassis) 65%, var(--yt-chassis-dark) 100%);
-  border-radius: 2px 2px 14px 14px;
-  box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.3);
-}
-
-/* Center thumb-notch on laptop base */
-.youtube-showcase__base::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 96px;
-  height: 6px;
-  background-color: var(--yt-chassis-dark);
-  border-radius: 0 0 6px 6px;
-}
-
-/* =========================================
-   CTA BUTTON & ACCESSIBILITY
-   ========================================= */
-.youtube-showcase__channel {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.85rem 1.75rem;
-  background-color: var(--yt-accent);
-  color: #ffffff;
-  font-weight: 600;
-  font-size: 1rem;
-  text-decoration: none;
-  border-radius: 9999px;
-  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
-  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.youtube-showcase__channel:hover {
-  background-color: var(--yt-accent-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
-}
-
-.youtube-showcase__channel:focus-visible {
-  outline: 3px solid var(--yt-accent);
-  outline-offset: 3px;
-}
-
-/* Mobile adjustments so the wider base never causes horizontal scrolling */
-@media (max-width: 640px) {
-  .youtube-showcase {
-    padding: 3.5rem 1rem;
-  }
-
-  .youtube-showcase__screen {
-    padding: 10px 10px 14px;
-    border-radius: 12px 12px 0 0;
-  }
-
-  .youtube-showcase__base {
-    width: 104%;
-    margin-left: -2%;
-    height: 14px;
-  }
-
-  .youtube-showcase__base::after {
-    width: 64px;
-    height: 4px;
-  }
-}
+  position:
