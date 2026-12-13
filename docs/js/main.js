@@ -25,7 +25,7 @@ function initVinylPlayer() {
   // Stop safely if this page doesn't include the vinyl widget
   if (!audio || !vinylBtn || !statusText) return;
 
-  // Keep background portfolio music gentle by default
+  // music volume
   audio.volume = 0.35;
 
   vinylBtn.addEventListener('click', () => {
