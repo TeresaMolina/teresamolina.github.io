@@ -2058,15 +2058,13 @@ body.home-page {
    ========================================================= */
 
 .home-hero__portrait {
-    position: absolute;
-    right: 8%;
-    top: 50%;
-    transform: translateY(-50%);
-    width: clamp(180px, 24vw, 340px);
+    position: relative;
+    width: clamp(150px, 18vw, 230px);
     aspect-ratio: 3 / 4;
+    margin: 0 auto 2rem;
+    padding: 7px;
     overflow: hidden;
     border: 1px solid rgba(201, 164, 92, 0.65);
-    padding: 7px;
     background: rgba(201, 164, 92, 0.08);
     box-shadow: 0 15px 50px rgba(0, 0, 0, 0.45);
     z-index: 2;
@@ -2080,15 +2078,3 @@ body.home-page {
     object-position: center;
 }
 
-/* Mobile portrait placement */
-
-@media (max-width: 900px) {
-    .home-hero__portrait {
-        position: relative;
-        top: auto;
-        right: auto;
-        transform: none;
-        width: min(58%, 240px);
-        margin: 2rem auto;
-    }
-}
