@@ -6,7 +6,7 @@ export function loadHeader() {
 
                 <a href="/" class="site-logo" aria-label="Teresa Molina home">
                     <img
-                        src="/assets/art/branding/logo.jpg"
+                        src="/assets/art/branding/Studio-WM.png"
                         alt="Teresa Molina emblem"
                     >
                 </a>

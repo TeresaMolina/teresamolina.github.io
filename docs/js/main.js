@@ -41,12 +41,14 @@ function initVinylPlayer() {
   audio.addEventListener('play', () => {
     vinylBtn.classList.add('playing');
     vinylBtn.setAttribute('aria-pressed', 'true');
+    vinylBtn.setAttribute('aria-label', 'Pause background music');
     statusText.textContent = 'Now Playing';
   });
 
   audio.addEventListener('pause', () => {
     vinylBtn.classList.remove('playing');
     vinylBtn.setAttribute('aria-pressed', 'false');
+    vinylBtn.setAttribute('aria-label', 'Play background music');
     statusText.textContent = 'Paused';
   });
 }

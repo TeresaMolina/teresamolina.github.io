@@ -36,6 +36,13 @@
         ✦
     </div>
 
+    <div class="home-hero__portrait">
+        <img
+            src="/assets/images/portrait.jpg"
+            alt="Portrait of Teresa Molina"
+        >
+    </div>
+
     <div class="home-hero__inner">
 
         <p class="home-hero__eyebrow">
@@ -90,18 +97,26 @@
 
             <!-- Floating Portfolio Vinyl Widget -->
             <div class="vinyl-widget" aria-label="Background music player">
-                <button id="vinylBtn" class="vinyl-disc" type="button" aria-pressed="false" title="Play / Pause music">
+                <button 
+                    id="vinylBtn"
+                    class="vinyl-disc"
+                    type="button"
+                    aria-label="Play background music"
+                    aria-pressed="false"
+                    title="Play / Pause music
+                    >
+
                     <!-- Optional center cover image; remove <img> to use the solid color label -->
-                    <img src="assets/images/simple-black-music-treble-symbol-with-star-decor.png" alt="" class="vinyl-label" />
+                    <img src="/assets/images/simple-black-music-treble-symbol-with-star-decor.png" alt="" class="vinyl-label" />
                     <span class="vinyl-hole"></span>
                 </button>
 
                 <div class="vinyl-meta">
-                    <span id="vinylStatus" class="vinyl-status">Paused</span>
+                    <span id="vinylStatus" class="vinyl-status" aria-live="polite">Paused</span>
                     <span class="vinyl-title">SHORT MUSIC - ABC Studios (2023)</span>
                 </div>
 
-                <audio id="portfolioAudio" src="assets/music/SHORT_MUSIC-ABC_Studios.mp3" preload="metadata" loop></audio>
+                <audio id="portfolioAudio" src="/assets/music/SHORT_MUSIC-ABC_Studios.mp3" preload="metadata" loop></audio>
             </div>
 
             <!-- Rest of content-->
@@ -276,19 +291,7 @@
              CALL TO ACTION
              ========================= -->
 
-            <div class="cta-decoration" aria-hidden="true">
-                ✦
-            </div>
 
-            <span class="section-label">THANKS FOR STOPPING BY!</span>
-
-            <h2>
-                Ready to <span class="gradient-text">dive in</span>?
-            </h2>
-
-            <p>
-                Take a look around and explore my projects, background, and creative work.
-            </p>
     </main>
 
 </body>
