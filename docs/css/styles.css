@@ -2078,172 +2078,172 @@ body.home-page {
     object-position: center;
 }
 
-/* =========================================
+/* =========================================================
    EDTECH YOUTUBE SHOWCASE
-   ========================================= */
-.youtube-showcase {
-  /* Easily swap these variables to match your portfolio's theme */
-  --yt-bg: #1d2022;
-  --yt-text-main: #ffc300;
-  --yt-text-muted: #dfdfc8;
-  --yt-accent: #c69624;         /* EdTech Cobalt Blue */
-  --yt-accent-hover: #e5b768;
-  --yt-bezel: #1e293b;          /* Laptop frame color */
-  --yt-chassis: #cbd5e1;        /* Laptop aluminum base */
-  --yt-chassis-dark: #94a3b8;
+   ========================================================= */
 
-  padding: 5rem 1.5rem;
-  background-color: var(--yt-bg);
-  color: var(--yt-text-main);
-  text-align: center;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+.youtube-showcase {
+    position: relative;
+    padding: clamp(4rem, 8vw, 8rem) 6%;
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(201, 164, 92, 0.07),
+            transparent 65%
+        ),
+        #101010;
+    color: #f4f0e8;
+    text-align: center;
+    overflow: hidden;
 }
 
 .youtube-showcase__inner {
-  max-width: 900px;
-  margin: 0 auto;
+    width: min(100%, 1050px);
+    margin: 0 auto;
 }
 
-/* Header & Typography */
+/* Decorative gold divider */
+
+.youtube-showcase::before {
+    content: "";
+    display: block;
+    width: min(180px, 35%);
+    height: 1px;
+    margin: 0 auto 3rem;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--gold),
+        transparent
+    );
+    opacity: 0.7;
+}
+
+/* Section typography */
+
 .youtube-showcase__eyebrow {
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--yt-accent);
-  margin: 0 0 0.5rem;
+    color: var(--gold-light);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
 }
 
 .youtube-showcase h2 {
-  font-size: clamp(1.85rem, 4vw, 2.5rem);
-  font-weight: 800;
-  line-height: 1.2;
-  margin: 0 0 1rem;
-  letter-spacing: -0.02em;
+    color: #f4f0e8;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 500;
+    line-height: 1.2;
+    margin-bottom: 1.25rem;
 }
 
 .youtube-showcase__description {
-  max-width: 600px;
-  margin: 0 auto 3rem;
-  font-size: 1.05rem;
-  line-height: 1.6;
-  color: var(--yt-text-muted);
+    max-width: 620px;
+    margin: 0 auto 3rem;
+    color: #c4c0b8;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.8;
 }
 
-/* =========================================
-   CSS LAPTOP MOCKUP
-   ========================================= */
+/* Laptop frame */
+
 .youtube-showcase__laptop {
-  max-width: 760px;
-  margin: 0 auto 2.75rem;
+    width: min(100%, 820px);
+    margin: 0 auto 2.5rem;
 }
 
-/* Screen Bezel */
 .youtube-showcase__screen {
-  position: relative;
-  background-color: var(--yt-bezel);
-  padding: 16px 16px 20px; /* Top/sides bezel + slightly thicker bottom chin */
-  border-radius: 18px 18px 0 0;
-  box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.25);
-  border: 2px solid #334155;
-  border-bottom: none;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    padding: 12px;
+    background: linear-gradient(145deg, #414141, #111);
+    border: 1px solid rgba(201, 164, 92, 0.5);
+    border-radius: 14px 14px 5px 5px;
+    box-shadow: 0 20px 65px rgba(0, 0, 0, 0.55);
 }
 
-/* Subtle webcam dot on top bezel */
 .youtube-showcase__screen::before {
-  content: "";
-  position: absolute;
-  top: 6px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: #475569;
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #777;
 }
 
-/* Responsive 16:9 Video Wrapper */
 .youtube-showcase__screen iframe {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  border: none;
-  border-radius: 6px;
-  background-color: #000;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 5px;
+    background: #080808;
 }
 
-/* Laptop Aluminum Base */
+/* Laptop base */
+
 .youtube-showcase__base {
-  position: relative;
-  height: 18px;
-  width: 108%; /* Extends slightly wider than the screen */
-  margin-left: -4%;
-  background: linear-gradient(to bottom, #e2e8f0 0%, var(--yt-chassis) 65%, var(--yt-chassis-dark) 100%);
-  border-radius: 2px 2px 14px 14px;
-  box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.3);
+    width: 108%;
+    height: 13px;
+    margin-left: -4%;
+    background: linear-gradient(
+        #777,
+        #292929 60%,
+        #111
+    );
+    border-radius: 2px 2px 12px 12px;
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.4);
 }
 
-/* Center thumb-notch on laptop base */
-.youtube-showcase__base::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 96px;
-  height: 6px;
-  background-color: var(--yt-chassis-dark);
-  border-radius: 0 0 6px 6px;
-}
+/* Channel link */
 
-/* =========================================
-   CTA BUTTON & ACCESSIBILITY
-   ========================================= */
 .youtube-showcase__channel {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.85rem 1.75rem;
-  background-color: var(--yt-accent);
-  color: #ffffff;
-  font-weight: 600;
-  font-size: 1rem;
-  text-decoration: none;
-  border-radius: 9999px;
-  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
-  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    display: inline-block;
+    color: var(--gold-light);
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(201, 164, 92, 0.6);
+    transition: color 0.25s ease, border-color 0.25s ease;
 }
 
 .youtube-showcase__channel:hover {
-  background-color: var(--yt-accent-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
+    color: #fff;
+    border-color: #fff;
 }
 
 .youtube-showcase__channel:focus-visible {
-  outline: 3px solid var(--yt-accent);
-  outline-offset: 3px;
+    outline: 2px solid var(--gold-light);
+    outline-offset: 5px;
 }
 
-/* Mobile adjustments so the wider base never causes horizontal scrolling */
-@media (max-width: 640px) {
-  .youtube-showcase {
-    padding: 3.5rem 1rem;
-  }
+/* Mobile adjustments */
 
-  .youtube-showcase__screen {
-    padding: 10px 10px 14px;
-    border-radius: 12px 12px 0 0;
-  }
+@media (max-width: 600px) {
+    .youtube-showcase {
+        padding: 4rem 5%;
+    }
 
-  .youtube-showcase__base {
-    width: 104%;
-    margin-left: -2%;
-    height: 14px;
-  }
+    .youtube-showcase__screen {
+        padding: 6px;
+        border-radius: 8px 8px 3px 3px;
+    }
 
-  .youtube-showcase__base::after {
-    width: 64px;
-    height: 4px;
-  }
+    .youtube-showcase__base {
+        height: 8px;
+    }
+
+    .youtube-showcase__description {
+        margin-bottom: 2rem;
+    }
 }
