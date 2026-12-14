@@ -30,7 +30,7 @@ export function loadHeader() {
                     </li>
 
                     <li>
-                        <a href="/about/">Art Studio</a>
+                        <a href="/art-studio/">Art Studio</a>
                     </li>
 
                     <li>

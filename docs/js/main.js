@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const currentPath = window.location.pathname;
 
-  if (currentPath.includes('about')) {
+  if (currentPath.includes('art-studio')) {
     import('./modules/artGallery.js')
       .then((module) => {
         module.initGallery();
