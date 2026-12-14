@@ -1,95 +1,101 @@
 /* =========================================================
    VINYL WIDGET
    ========================================================= */
+/* =========================================================
+   CINEMATIC VINYL PLAYER
+   ========================================================= */
+
 .vinyl-widget {
-  position: fixed;
-  bottom: 1.25rem;
-  right: 1.25rem;
-  z-index: 50;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.45rem 0.9rem 0.45rem 0.45rem;
-  background: rgba(20, 20, 24, 0.85);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 999px;
-  color: #f4f4f6;
-  font-family: system-ui, sans-serif;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 2rem;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
 }
 
+/* Vinyl button */
+
 .vinyl-disc {
-  position: relative;
-  width: 52px;
-  height: 52px;
-  padding: 0;
-  border: none;
-  border-radius: 50%;
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-  background:
-    radial-gradient(circle at center, #e63946 0 11px, #111 12px 13px, transparent 14px),
-    repeating-radial-gradient(circle at center, #1b1b1f 0 2px, #2c2c34 3px 4px);
-  animation: spin 4s linear infinite;
-  animation-play-state: paused;
-  transition: transform 0.2s ease;
+    display: grid;
+    place-items: center;
+    width: clamp(90px, 11vw, 135px);
+    height: clamp(90px, 11vw, 135px);
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+/* Actual image */
+
+.vinyl-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    animation: vinyl-spin 5s linear infinite;
+    animation-play-state: paused;
 }
 
 .vinyl-disc:hover {
-  filter: brightness(1.1);
+    transform: scale(1.06);
 }
 
-.vinyl-disc.playing {
-  animation-play-state: running;
+/* Spin only while music is playing */
+
+.vinyl-disc.playing .vinyl-image {
+    animation-play-state: running;
 }
 
-.vinyl-label {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  object-fit: cover;
+/* Keyboard accessibility */
+
+.vinyl-disc:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: 6px;
 }
 
-.vinyl-hole {
-  position: absolute;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #141418;
-}
+/* Keep playback information available to screen readers */
 
 .vinyl-meta {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.2;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 
-.vinyl-status {
-  font-size: 0.68rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: #a1a1aa;
+/* Rotation */
+
+@keyframes vinyl-spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
 }
 
-.vinyl-title {
-  font-size: 0.82rem;
-  font-weight: 500;
-}
+/* Respect reduced-motion preferences */
 
-@keyframes spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-/* Respect users who disable motion animations */
 @media (prefers-reduced-motion: reduce) {
-  .vinyl-disc {
-    animation: none;
-  }
-}
+    .vinyl-image {
+        animation: none;
+    }
 
+    .vinyl-disc {
+        transition: none;
+    }
+}
 
 /* =========================================================
    COLOR PALETTE
