@@ -2083,11 +2083,11 @@ body.home-page {
    ========================================= */
 .youtube-showcase {
   /* Easily swap these variables to match your portfolio's theme */
-  --yt-bg: #f8fafc;
-  --yt-text-main: #0f172a;
-  --yt-text-muted: #475569;
-  --yt-accent: #2563eb;         /* EdTech Cobalt Blue */
-  --yt-accent-hover: #1d4ed8;
+  --yt-bg: #1d2022;
+  --yt-text-main: #ffc300;
+  --yt-text-muted: #dfdfc8;
+  --yt-accent: #c69624;         /* EdTech Cobalt Blue */
+  --yt-accent-hover: #e5b768;
   --yt-bezel: #1e293b;          /* Laptop frame color */
   --yt-chassis: #cbd5e1;        /* Laptop aluminum base */
   --yt-chassis-dark: #94a3b8;
