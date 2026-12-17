@@ -4,49 +4,49 @@ const galleryItems = [
         type: "image",
         title: "Absalom Banner",
         image: "/assets/art/samples/absalom-banner.jpg",
-        description: "Eye Shot of Absalom."
+        description: "A featured banner illustration of Absalom."
     },
     {
         type: "image",
         title: "Absalom Headshot",
         image: "/assets/art/samples/absalom0.jpg",
-        description: "Headshot of Absalom."
+        description: "A character portrait of Absalom."
     },
     {
         type: "image",
         title: "Absalom Waist Shot",
         image: "/assets/art/samples/absalom1.jpg",
-        description: "Waist up shot of Absalom."
+        description: "A waist-up character illustration."
     },
     {
         type: "image",
         title: "Absalom Fight Scene",
         image: "/assets/art/samples/absalom3.jpg",
-        description: "Absalom fight with grim reaper."
+        description: "Absalom in a confrontation with the Grim Reaper."
     },
     {
         type: "image",
         title: "Cerberus Emote",
         image: "/assets/art/samples/cerberus-emote.jpg",
-        description: "Cerberus emote."
+        description: "A custom Cerberus emote."
     },
     {
         type: "image",
         title: "Twitch Avatar - Human Superstar",
         image: "/assets/art/samples/twitch-avatar1.jpg",
-        description: "Twitch avatar - Human Superstar."
+        description: "A human character avatar."
     },
     {
         type: "image",
         title: "Twitch Avatar - Animatronic",
         image: "/assets/art/samples/twitch-avatar2.jpg",
-        description: "Twitch avatar - Animatronic."
+        description: "An animatronic character avatar."
     },
     {
         type: "image",
         title: "Twitch Avatar - Ghost Face Woman",
         image: "/assets/art/samples/twitch-avatar3.jpg",
-        description: "Twitch avatar - Ghost Face Woman."
+        description: "A ghostly character avatar."
     },
     {
         type: "video",
@@ -84,7 +84,6 @@ function createImageViewer() {
                     &times;
                 </button>
             </div>
-
             <img class="art-lightbox__image" src="" alt="">
         </div>
     `;
@@ -98,14 +97,11 @@ function createImageViewer() {
     let previousFocus = null;
 
     function closeViewer() {
-        if (dialog.open) {
-            dialog.close();
-        }
+        if (dialog.open) dialog.close();
     }
 
     function openViewer(item, trigger) {
         previousFocus = trigger;
-
         viewerTitle.textContent = item.title;
         viewerImage.src = item.image;
         viewerImage.alt = item.description || item.title;
@@ -116,14 +112,10 @@ function createImageViewer() {
 
     closeButton.addEventListener("click", closeViewer);
 
-    // Clicking the dark backdrop closes the viewer.
     dialog.addEventListener("click", event => {
-        if (event.target === dialog) {
-            closeViewer();
-        }
+        if (event.target === dialog) closeViewer();
     });
 
-    // Native dialog handles Escape.
     dialog.addEventListener("close", () => {
         viewerImage.removeAttribute("src");
 
@@ -137,29 +129,70 @@ function createImageViewer() {
 
 
 /* =========================================================
-   GALLERY INITIALIZATION
+   VERTICAL ART EXHIBITION
    ========================================================= */
 
 export function initGallery() {
-    const gridContainer = document.getElementById("art-grid");
+    const gallery = document.getElementById("art-grid");
 
-    if (!gridContainer) return;
+    if (!gallery || gallery.dataset.initialized === "true") return;
 
-    // Prevent duplicate initialization.
-    if (gridContainer.dataset.initialized === "true") return;
-    gridContainer.dataset.initialized = "true";
-
-    gridContainer.innerHTML = "";
+    gallery.dataset.initialized = "true";
+    gallery.innerHTML = "";
+    gallery.classList.remove("gallery-grid");
+    gallery.classList.add("gallery-showcase");
 
     const openViewer = createImageViewer();
 
-    galleryItems.forEach(item => {
-        const card = document.createElement("article");
-        card.className = "gallery-card";
+    galleryItems.forEach((item, index) => {
+        const section = document.createElement("article");
+        section.className = "artwork-section";
+        section.style.setProperty("--art-index", index);
 
-        if (item.type === "video") {
+        const heading = document.createElement("h2");
+        heading.className = "artwork-title";
+        heading.textContent = item.title;
+
+        const description = document.createElement("p");
+        description.className = "artwork-description";
+        description.textContent = item.description;
+
+        const media = document.createElement("div");
+        media.className = "artwork-media";
+
+        if (item.type === "image") {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "artwork-image-button";
+            button.setAttribute(
+                "aria-label",
+                `View ${item.title} enlarged`
+            );
+
+            const image = document.createElement("img");
+            image.className = "artwork-image";
+            image.src = item.image;
+            image.alt = item.description || item.title;
+            image.loading = "lazy";
+            image.decoding = "async";
+
+            image.addEventListener("error", () => {
+                button.disabled = true;
+                button.setAttribute("aria-label", "Artwork unavailable");
+                console.error("Unable to load image:", item.image);
+            });
+
+            button.addEventListener("click", () => {
+                openViewer(item, button);
+            });
+
+            button.appendChild(image);
+            media.appendChild(button);
+
+        } else if (item.type === "video") {
             const video = document.createElement("video");
-            video.className = "gallery-video";
+
+            video.className = "artwork-video";
             video.controls = true;
             video.preload = "metadata";
             video.playsInline = true;
@@ -170,61 +203,21 @@ export function initGallery() {
             source.type = "video/mp4";
 
             video.appendChild(source);
+            media.appendChild(video);
 
             video.addEventListener("error", () => {
-                console.error("Unable to load gallery video:", item.video);
+                console.error("Unable to load video:", item.video);
             });
-
-            card.appendChild(video);
-
-        } else {
-            const imageButton = document.createElement("button");
-            imageButton.type = "button";
-            imageButton.className = "gallery-image-button";
-            imageButton.setAttribute(
-                "aria-label",
-                `View ${item.title} enlarged`
-            );
-
-            const image = document.createElement("img");
-            image.src = item.image;
-            image.alt = item.title;
-            image.className = "gallery-image";
-            image.loading = "lazy";
-
-            image.onerror = () => {
-                imageButton.disabled = true;
-                image.alt = "Artwork could not be loaded.";
-                console.error("Unable to load gallery image:", item.image);
-            };
-
-            imageButton.addEventListener("click", () => {
-                openViewer(item, imageButton);
-            });
-
-            imageButton.appendChild(image);
-            card.appendChild(imageButton);
         }
 
-        const info = document.createElement("div");
-        info.className = "gallery-info";
-
-        const heading = document.createElement("h3");
-        heading.textContent = item.title;
-
-        const description = document.createElement("p");
-        description.textContent = item.description;
-
-        info.append(heading, description);
-        card.appendChild(info);
-
-        gridContainer.appendChild(card);
+        section.append(heading, media, description);
+        gallery.appendChild(section);
     });
 
 
-    /* Scroll-triggered reveal */
+    /* Scroll reveal */
 
-    const cards = gridContainer.querySelectorAll(".gallery-card");
+    const sections = gallery.querySelectorAll(".artwork-section");
 
     if ("IntersectionObserver" in window) {
         const observer = new IntersectionObserver(entries => {
@@ -238,9 +231,8 @@ export function initGallery() {
             threshold: 0.12
         });
 
-        cards.forEach(card => observer.observe(card));
-
+        sections.forEach(section => observer.observe(section));
     } else {
-        cards.forEach(card => card.classList.add("is-visible"));
+        sections.forEach(section => section.classList.add("is-visible"));
     }
 }
