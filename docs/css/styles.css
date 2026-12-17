@@ -1103,6 +1103,115 @@ body.home-page {
     }
 }
 
+
+/* =========================================================
+   ART STUDIO
+   ========================================================= */
+
+.art-studio-page {
+    min-height: 100vh;
+    background: linear-gradient(
+        145deg,
+        #7137a8 0%,
+        #b94fae 38%,
+        #e78dbb 65%,
+        #54cbd0 100%
+    );
+    background-attachment: fixed;
+    color: #fff;
+}
+
+.art-studio-page main {
+    width: min(90%, 1200px);
+    margin: 0 auto;
+    padding: clamp(3rem, 7vw, 6rem) 0;
+}
+
+/* Studio Branding */
+
+.studio-branding {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    text-align: center;
+    padding: 2rem 0 5rem;
+}
+
+.studio-logo {
+    width: min(420px, 85%);
+    height: auto;
+    object-fit: contain;
+}
+
+.studio-signature {
+    width: min(280px, 65%);
+    height: auto;
+    object-fit: contain;
+}
+
+/* Studio Showcase */
+
+.studio-showcase {
+    padding: 2rem 0 6rem;
+}
+
+.studio-showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+    justify-items: center;
+    gap: clamp(1rem, 4vw, 3rem);
+}
+
+.studio-showcase-grid img {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    height: 280px;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.studio-showcase-grid img:hover {
+    transform: translateY(-8px) scale(1.03);
+}
+
+/* Art Gallery */
+
+.studio-gallery {
+    padding: 2rem 0 5rem;
+}
+
+.studio-gallery h1 {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    margin: 1rem 0 3rem;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+    .studio-showcase-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .studio-showcase-grid img {
+        height: 240px;
+    }
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .studio-showcase-grid img {
+        transition: none;
+    }
+}
+
+
 /* =========================================================
    OLD STYLESHEET
 ========================================================= */

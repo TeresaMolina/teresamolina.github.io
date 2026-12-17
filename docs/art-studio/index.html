@@ -1,32 +1,84 @@
-<!--Connect Everything-->
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title> Art Studio </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Art Studio | Teresa Brianna Molina</title>
+
     <link rel="stylesheet" href="/css/styles.css">
     <script type="module" src="/js/main.js" defer></script>
 </head>
 
-<!--Workstation-->
 <body class="art-studio-page">
-    <!--<header> insertion-->
+
+    <!-- Shared Header -->
+
     <main>
 
-<!-- Insert logo.png - centered-->
+        <!-- Studio Branding -->
+        <section class="studio-branding">
 
-<!-- Insert studio-sig.png - centered -->
+            <img
+                src="/art/branding/logo.png"
+                alt="Sakura Starline Studios logo"
+                class="studio-logo"
+            >
 
-<!-- In grid positioning, centered: twitch-model.jpg | studio-pin.png | twitch-icon_left.jpg -->
+            <img
+                src="/art/branding/studio-sig.png"
+                alt="Studio signature"
+                class="studio-signature"
+            >
+
+        </section>
 
 
-<h1> <span class="gradient-text"> Scroll to Reveal Art </span> </h1>
+        <!-- Studio Showcase -->
+        <section class="studio-showcase">
 
-<!-- Revamp the artGallery.js -->
+            <div class="studio-showcase-grid">
 
-            <!--Images if needed-->
-        <div id="art-grid" class="gallery-grid"></div>
-        <script type="module" src="/docs/js/modules/artGallery.js"></script>
+                <img
+                    src="/art/branding/twitch-model.png"
+                    alt="Twitch character model"
+                >
+
+                <img
+                    src="/art/branding/studio-pin.png"
+                    alt="Studio pin design"
+                >
+
+                <img
+                    src="/art/branding/twitch-icon_left.jpg"
+                    alt="Twitch icon artwork"
+                >
+
+            </div>
+
+        </section>
+
+
+        <!-- Art Gallery -->
+        <section class="studio-gallery">
+
+            <div class="section-heading">
+                <span class="section-label">PORTFOLIO</span>
+            </div>
+
+            <h1>
+                <span class="gradient-text">Scroll to Reveal Art</span>
+            </h1>
+
+            <div id="art-grid" class="gallery-grid"></div>
+
+        </section>
+
     </main>
+
+    <!-- Art Gallery Module -->
+    <script type="module" src="/js/modules/artGallery.js"></script>
+
 </body>
 </html>
